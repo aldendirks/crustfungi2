@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const mobile = window.matchMedia("(max-width: 768px)");
+    const mobile = window.matchMedia("(max-width: 768px), (pointer: coarse)");
     const tips = [];
     let width = 0;
     let height = 0;

@@ -561,7 +561,8 @@ footer {
   text-align: center;
 }
 
-@media (min-width: 769px) {
+/* pointer fine refers to a mouse; pointer coarse refers to a touch device */
+@media (min-width: 769px) and (pointer: fine), (min-width: 769px) and (pointer: none) {
   footer {
     position: relative;
     overflow: hidden;
@@ -572,7 +573,7 @@ footer {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (pointer: coarse) {
   .footer-growth,
   .footer-spore {
     display: none;
