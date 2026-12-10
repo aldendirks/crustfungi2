@@ -37,6 +37,7 @@
             <h4 class="taxonomy__list">
                 <a href="{% url 'species_profiles:index' %}?kingdom={{ profile.tax_kingdom|urlencode }}"><i>{{ profile.tax_kingdom }}</i></a> > 
                 <a href="{% url 'species_profiles:index' %}?phylum={{ profile.tax_phylum|urlencode }}"><i>{{ profile.tax_phylum }}</i></a> > 
+                <a href="{% url 'species_profiles:index' %}?subphylum={{ profile.tax_subphylum|urlencode }}"><i>{{ profile.tax_subphylum }}</i></a> >
                 <a href="{% url 'species_profiles:index' %}?class={{ profile.tax_class|urlencode }}"><i>{{ profile.tax_class }}</i></a> > 
                 <a href="{% url 'species_profiles:index' %}?order={{ profile.tax_order|urlencode }}"><i>{{ profile.tax_order }}</i></a> > 
                 <a href="{% url 'species_profiles:index' %}?family={{ profile.tax_family|urlencode }}"><i>{{ profile.tax_family}}</i></a> > 

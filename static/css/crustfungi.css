@@ -67,6 +67,7 @@ html.dark-mode {
 html.dark-mode .nav-container img,
 html.dark-mode .footer-container img,
 html.dark-mode .taxonomy-container img,
+html.dark-mode .taxonomy__icon,
 html.dark-mode img[src="/static/images/species/default_species.png"] {
   filter: invert(100%);
 }
