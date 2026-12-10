@@ -40,6 +40,7 @@
 
     <!-- JS -->
     <script src="{% static 'js/base.js' %}" defer></script>
+    <script src="{% static 'js/footer-growth.js' %}" defer></script>
     <script src="{% static 'js/file-upload-validation.js' %}" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.umd.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/carousel/carousel.umd.js"></script>
@@ -121,6 +122,7 @@
     </div>
 </main>
 <footer>
+    <canvas class="footer-growth" aria-hidden="true"></canvas>
     <div class="footer-bounds">
         <div class="footer-container">
             <div class="footer-logo">
@@ -146,6 +148,7 @@
                 <a href="{% url 'contact' %}">Contact</a>
             </div>
             <p class="footer-tagline">A resource for corticiologists and the crust-curious.</p>
+            <button type="button" class="footer-spore">Click anywhere in the footer to grow mycelium</button>
             <div class="footer-social">
                 <button id="footerDarkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">
                     <span class="dark-mode-icon">
