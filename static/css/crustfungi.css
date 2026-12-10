@@ -1186,8 +1186,14 @@ html.dark-mode .taxonomy-sidebar .facet-options::-webkit-scrollbar-thumb {
     font-weight: normal;
 }
 
+.taxonomy__icons {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
 .taxonomy__icon {
-    height: 22px;
+    height: 20px;
     margin-top: 10px;
 }
 
