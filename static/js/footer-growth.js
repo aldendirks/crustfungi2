@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobile = window.matchMedia("(max-width: 768px)");
     const tips = [];
     let width = 0;
     let height = 0;
@@ -16,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let lastTime = null;
 
     function resizeCanvas() {
+        if (mobile.matches) return;
         const rect = canvas.getBoundingClientRect();
         const ratio = window.devicePixelRatio || 1;
         const pixelWidth = Math.round(rect.width * ratio);
@@ -25,7 +27,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const previous = document.createElement("canvas");
         previous.width = canvas.width;
         previous.height = canvas.height;
-        previous.getContext("2d").drawImage(canvas, 0, 0);
+        if (canvas.width && canvas.height) {
+            previous.getContext("2d").drawImage(canvas, 0, 0);
+        }
         const oldWidth = width;
         const oldHeight = height;
         width = rect.width;
@@ -125,12 +129,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     footer.addEventListener("click", event => {
+        if (mobile.matches) return;
         if (event.target.closest("a, button, input, select, textarea")) return;
         const rect = canvas.getBoundingClientRect();
         plant(event.clientX - rect.left, event.clientY - rect.top);
     });
 
     sporeButton.addEventListener("click", () => {
+        if (mobile.matches) return;
         const rect = canvas.getBoundingClientRect();
         const button = sporeButton.getBoundingClientRect();
         plant(button.left + button.width / 2 - rect.left, button.top + button.height / 2 - rect.top);
@@ -139,6 +145,23 @@ document.addEventListener("DOMContentLoaded", () => {
     reducedMotion.addEventListener("change", () => {
         if (reducedMotion.matches) finishGrowth();
     });
-    new ResizeObserver(resizeCanvas).observe(footer);
-    resizeCanvas();
+    const resizeObserver = new ResizeObserver(resizeCanvas);
+    function updateAvailability() {
+        if (mobile.matches) {
+            resizeObserver.disconnect();
+            if (frame !== null) cancelAnimationFrame(frame);
+            frame = null;
+            lastTime = null;
+            tips.length = 0;
+            width = 0;
+            height = 0;
+            canvas.width = 0;
+            canvas.height = 0;
+        } else {
+            resizeCanvas();
+            resizeObserver.observe(footer);
+        }
+    }
+    mobile.addEventListener("change", updateAvailability);
+    updateAvailability();
 });
