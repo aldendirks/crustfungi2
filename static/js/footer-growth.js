@@ -53,6 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
         for (let i = tips.length - 1; i >= 0; i--) {
             const tip = tips[i];
             if (tip.x < 0 || tip.x > width || tip.y < 0 || tip.y > height) {
+                tip.colony.count--;
                 tips.splice(i, 1);
                 continue;
             }
@@ -74,7 +75,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (tip.branchIn <= 0 && tip.colony.count < 32 &&
                 x > 0 && x < width && y > 0 && y < height) {
-                const angle = tip.direction + (Math.random() < 0.5 ? -1 : 1) * (0.4 + Math.random() * 0.6);
+                // Keep new branches moving outward so each colony eventually reaches the edge.
+                const outward = Math.atan2(y - tip.colony.y, x - tip.colony.x);
+                const branch = tip.direction + (Math.random() < 0.5 ? -1 : 1) * (0.4 + Math.random() * 0.6);
+                const offset = Math.atan2(Math.sin(branch - outward), Math.cos(branch - outward));
+                const angle = outward + Math.max(-0.9, Math.min(0.9, offset));
                 tips.push(makeTip(x, y, angle, tip.colony));
                 tip.colony.count++;
                 tip.branchIn = 25 + Math.random() * 40;
@@ -107,7 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
         context.beginPath();
         context.ellipse(x, y, 3.5, 2, Math.random() * Math.PI, 0, Math.PI * 2);
         context.fill();
-        const colony = { count: 2 + Math.floor(Math.random() * 7) };
+        const colony = { x, y, count: 2 + Math.floor(Math.random() * 7) };
         const start = Math.random() * Math.PI * 2;
         for (let i = 0; i < colony.count; i++) {
             tips.push(makeTip(x, y, start + i * Math.PI * 2 / colony.count + (Math.random() - 0.5) * 0.35, colony));
