@@ -1122,6 +1122,8 @@ html.dark-mode .taxonomy-sidebar .facet-options::-webkit-scrollbar-thumb {
 
 .taxonomy__list {
     margin: 0;
+    font-size: 0.9rem;
+    font-weight: normal;
 }
 
 .taxonomy__icon {
